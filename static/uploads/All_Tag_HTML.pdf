@@ -1,0 +1,88 @@
+Basic Structure Tags
+<head>       <!-- Meta info -->
+<title>      <!-- Page title -->
+<body>       <!-- Page content -->
+Text Formatting Tags
+<h1> to <h6>     <!-- Headings -->
+<p>              <!-- Paragraph -->
+<br>             <!-- Line break -->
+<hr>             <!-- Horizontal line -->
+<b>              <!-- Bold -->
+<strong>         <!-- Important text -->
+<i>              <!-- Italic -->
+<em>             <!-- Emphasized -->
+<u>              <!-- Underline -->
+<mark>           <!-- Highlight -->
+<small>          <!-- Small text -->
+<del>            <!-- Deleted -->
+<ins>            <!-- Inserted -->
+<sub>            <!-- Subscript -->
+<sup>            <!-- Superscript -->
+Link & Media Tags
+<a>              <!-- Link -->
+<img>            <!-- Image -->
+<video>          <!-- Video -->
+<audio>          <!-- Audio -->
+<source>         <!-- Media source -->
+<iframe>         <!-- Another page inside -->
+List Tags
+<ul>             <!-- Unordered list -->
+<ol>             <!-- Ordered list -->
+<li>             <!-- List item -->
+<dl>             <!-- Description list -->
+<dt>             <!-- Term -->
+<dd>             <!-- Description -->
+Table Tags
+<table>          <!-- Table -->
+<tr>             <!-- Row -->
+<th>             <!-- Header cell -->
+<td>             <!-- Data cell -->
+<thead>
+<tbody>
+<tfoot>
+<caption>
+Form Tags
+<form>
+<input>
+<label>
+<textarea>
+<select>
+<option>
+<button>
+<fieldset>
+<legend>
+Input Types
+<input type="text">
+<input type="password">
+<input type="email">
+<input type="number">
+<input type="radio">
+<input type="checkbox">
+<input type="file">
+<input type="date">
+<input type="submit">
+Semantic Tags
+<header>
+<nav>
+<section>
+<article>
+<aside>
+<footer>
+<main>
+Layout & Container Tags
+<div>
+<span>
+Meta & Script Tags
+<meta>
+<link>
+<style>
+<script>
+<noscript>
+Other Useful Tags
+<details>
+<summary>
+<progress>
+<meter>
+<time>
+<canvas>
+<svg>

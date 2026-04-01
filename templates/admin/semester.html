@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Semesters</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-control, .btn {
+            margin-top: 10px;
+        }
+        .semester-list li {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .back-btn {
+            display: block;
+            margin: 30px auto 0 auto;
+        }
+        .badge-year {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Add Semester</h2>
+    <form method="POST" class="row g-3">
+        <div class="col-md-6">
+            <input type="number" name="semester_no" class="form-control" placeholder="Semester Number (1,2,...)" required>
+        </div>
+        <div class="col-md-6">
+            <select name="year_id" class="form-select" required>
+                <option value="">Select Year</option>
+                {% for y in years %}
+                <option value="{{ y.id }}">{{ y.year_name }} ({{ y.course.name }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 text-center">
+            <button type="submit" class="btn btn-success btn-lg">Add Semester</button>
+        </div>
+    </form>
+
+    <h3 class="mt-5">Existing Semesters</h3>
+    <ul class="list-group semester-list">
+        {% for s in semesters %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Semester {{ s.semester_no }}</span>
+            <span class="badge bg-primary badge-year">{{ s.year.year_name }} - {{ s.year.course.name }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary back-btn">Back to Dashboard</a>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

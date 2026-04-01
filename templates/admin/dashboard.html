@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .admin-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .card-custom {
+            flex: 1 1 250px;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #ffffff;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: #000;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .card-custom h2 {
+            font-size: 2rem;
+        }
+        .logout {
+            background-color: #dc3545;
+            color: #fff !important;
+        }
+        .stats {
+            margin-top: 50px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .stats p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        .btn-card {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="admin-container">
+    <h1 class="text-center mb-5">Admin Dashboard</h1>
+
+    <div class="card-container">
+        <div class="card-custom">
+            🏫 <h2>Manage Universities</h2>
+            <a href="{{ url_for('admin.manage_university') }}" class="btn btn-primary btn-card">Go</a>
+        </div>
+        <div class="card-custom">
+            🏢 <h2>Manage Colleges</h2>
+            <a href="{{ url_for('admin.manage_college') }}" class="btn btn-primary btn-card">Go</a>
+        </div>
+        <div class="card-custom">
+            📚 <h2>Manage Courses</h2>
+            <a href="{{ url_for('admin.manage_course') }}" class="btn btn-primary btn-card">Go</a>
+        </div>
+        <div class="card-custom">
+            📅 <h2>Manage Years</h2>
+            <a href="{{ url_for('admin.manage_year') }}" class="btn btn-primary btn-card">Go</a>
+        </div>
+        <div class="card-custom">
+            📖 <h2>Manage Semesters</h2>
+            <a href="{{ url_for('admin.manage_semester') }}" class="btn btn-primary btn-card">Go</a>
+        </div>
+        <div class="card-custom">
+            📘 <h2>Manage Subjects</h2>
+            <a href="{{ url_for('admin.manage_subject') }}" class="btn btn-primary btn-card">Go</a>
+        </div>
+        <div class="card-custom">
+            📂 <h2>Upload Study Material</h2>
+            <a href="{{ url_for('admin.manage_material') }}" class="btn btn-primary btn-card">Go</a>
+        </div>
+        <div class="card-custom logout">
+            🚪 <h2>Logout</h2>
+            <a href="{{ url_for('admin.logout') }}" class="btn btn-light btn-card">Exit</a>
+        </div>
+    </div>
+
+    <div class="stats mt-5">
+        <h3 class="mb-4 text-center">Statistics</h3>
+        <p>Total Universities: {{ total_university }}</p>
+        <p>Total Colleges: {{ total_college }}</p>
+        <p>Total Courses: {{ total_course }}</p>
+        <p>Total Years: {{ total_years }}</p>
+        <p>Total Semesters: {{ total_semesters }}</p>
+        <p>Total Subjects: {{ total_subjects }}</p>
+        <p>Total Materials: {{ total_materials }}</p>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

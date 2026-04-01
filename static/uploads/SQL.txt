@@ -1,0 +1,107 @@
+Sure Jamir! Here's a categorized list of **interview questions only** based on your SQL syllabus:
+
+---
+
+### ✅ **1. Querying Data (SELECT, WHERE, AND, OR, NOT, IN, BETWEEN, LIKE, REGEXP, IS NULL, ORDER BY, LIMIT)**
+
+1. What is the purpose of the `WHERE` clause?
+2. What’s the difference between `AND`, `OR`, and `NOT` operators?
+3. How is `IN` different from multiple `OR` conditions?
+4. Explain the use of `BETWEEN` with an example.
+5. How does the `LIKE` operator work? What do `%` and `_` mean?
+6. What is `REGEXP` in MySQL?
+7. What happens when we use `IS NULL` in a condition?
+8. How do `ORDER BY` and `LIMIT` work together?
+
+---
+
+### ✅ **2. Joins (INNER, OUTER, SELF, NATURAL, CROSS, UNION)**
+
+9. What is the difference between `INNER JOIN` and `LEFT JOIN`?
+10. What is a `RIGHT OUTER JOIN` and when is it used?
+11. What is a `SELF JOIN`? Give one real-world use case.
+12. How does a `NATURAL JOIN` work?
+13. What is a `CROSS JOIN`? What output does it produce?
+14. What is the difference between `UNION` and `JOIN`?
+
+---
+
+### ✅ **3. Complex Queries (GROUP BY, HAVING, ROLLUP, Subqueries, Aggregates)**
+
+15. What are aggregate functions? Name a few.
+16. Difference between `GROUP BY` and `ORDER BY`?
+17. When is the `HAVING` clause used?
+18. What is the use of `ROLLUP` in `GROUP BY`?
+19. What is a subquery? Where can it be used?
+20. What is a correlated subquery?
+
+---
+
+### ✅ **4. Data Manipulation (INSERT, UPDATE, DELETE)**
+
+21. What is the difference between `DELETE`, `TRUNCATE`, and `DROP`?
+22. Can we insert multiple rows using one `INSERT` query?
+23. What happens if you run an `UPDATE` without a `WHERE` clause?
+24. Can `DELETE` be rolled back?
+
+---
+
+### ✅ **5. Views**
+
+25. What is a `VIEW`? How is it different from a table?
+26. Can we update data through a view?
+27. What are the benefits and limitations of views?
+
+---
+
+### ✅ **6. Stored Procedures and Functions**
+
+28. What is the difference between a stored procedure and a function?
+29. Can a stored procedure return a value?
+30. What are the advantages of using stored procedures?
+
+---
+
+### ✅ **7. Triggers and Events**
+
+31. What is a trigger in SQL? When is it used?
+32. Name the types of triggers in SQL.
+33. What are events in MySQL? How do they differ from triggers?
+
+---
+
+### ✅ **8. Transactions (BEGIN, COMMIT, ROLLBACK, Isolation Levels)**
+
+34. What is a transaction in SQL?
+35. What are the ACID properties?
+36. What is the difference between `COMMIT` and `ROLLBACK`?
+37. What are isolation levels? Name and explain any two.
+
+---
+
+### ✅ **9. Database Design (Tables, PK, FK, Normalization)**
+
+38. What is a primary key? Can a table have multiple?
+39. What is a foreign key? Why is it important?
+40. What is normalization? Explain 1NF, 2NF, 3NF.
+41. What is denormalization and when is it useful?
+
+---
+
+### ✅ **10. Indexes**
+
+42. What is an index in SQL?
+43. How does indexing improve performance?
+44. What are the types of indexes in MySQL?
+
+---
+
+### ✅ **11. Security (Users and Privileges)**
+
+45. How do you create a new user in MySQL?
+46. What is the use of `GRANT` and `REVOKE`?
+47. How can you restrict user access to specific tables?
+
+---
+
+Let me know if you want answers for any specific set or want mock tests too.

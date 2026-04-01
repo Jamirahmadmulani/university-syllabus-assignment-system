@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Years</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-control, .btn {
+            margin-top: 10px;
+        }
+        .year-list li {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .back-btn {
+            display: block;
+            margin: 30px auto 0 auto;
+        }
+        .badge-course {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Add Year</h2>
+    <form method="POST" class="row g-3">
+        <div class="col-md-6">
+            <input type="text" name="year_name" class="form-control" placeholder="Year Name (e.g., 1st Year)" required>
+        </div>
+        <div class="col-md-6">
+            <select name="course_id" class="form-select" required>
+                <option value="">Select Course</option>
+                {% for course in courses %}
+                <option value="{{ course.id }}">{{ course.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 text-center">
+            <button type="submit" class="btn btn-success btn-lg">Add Year</button>
+        </div>
+    </form>
+
+    <h3 class="mt-5">Existing Years</h3>
+    <ul class="list-group year-list">
+        {% for y in years %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ y.year_name }}</span>
+            <span class="badge bg-primary badge-course">{{ y.course.name }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary back-btn">Back to Dashboard</a>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
