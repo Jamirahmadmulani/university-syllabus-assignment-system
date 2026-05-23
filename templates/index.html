@@ -1,253 +1,1609 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
-<title>University Syllabus & Assignment System</title>
-
-<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Bridge System — Solapur University</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+:root {
+  --white: #ffffff;
+  --bg: #F9FAFB;
+  --text: #111827;
+  --text-2: #374151;
+  --muted: #6B7280;
+  --border: #D1D5DB;
+  --border-focus: #111827;
+  --accent: #111827;
+  --accent-light: #F3F4F6;
+  --accent-hover: #000000;
+  --green: #111827;
+  --green-light: #F3F4F6;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow: 0 4px 16px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04);
+  --shadow-md: 0 8px 32px rgba(0,0,0,.1), 0 2px 8px rgba(0,0,0,.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.tb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.tb-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .95rem;
+  flex-shrink: 0;
+}
+
+.tb-brand h1 {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -.01em;
+}
+
+.admin-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 7px 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: all .15s ease;
+}
+
+.admin-link:hover {
+  color: #111827;
+  border-color: #111827;
+  background: #F3F4F6;
+}
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 52px 20px 44px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: .7rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 20px;
+  letter-spacing: .01em;
+}
+
+.hero-tag .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #111827;
+  flex-shrink: 0;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.hero h2 span {
+  color: #111827;
+}
+
+.hero p {
+  font-size: .85rem;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.hero-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.hero-pill {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: .72rem;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+
+/* ── STEPPER ── */
+.stepper-wrap {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  position: sticky;
+  top: 58px;
+  z-index: 400;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .72rem;
+  color: var(--muted);
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: color .2s;
+}
+
+.step .snum {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all .2s;
+  flex-shrink: 0;
+}
+
+.step.active .snum {
+  background: #111827;
+  border-color: #111827;
+  color: #fff;
+  box-shadow: none;
+}
+
+.step.active {
+  color: #111827;
+  font-weight: 700;
+}
+
+.step.done .snum {
+  background: #111827;
+  border-color: #111827;
+  color: #fff;
+}
+
+.step.done {
+  color: #111827;
+}
+
+.step-line {
+  flex: 1;
+  height: 1.5px;
+  background: var(--border);
+  margin: 0 6px;
+  min-width: 16px;
+  max-width: 44px;
+  transition: background .3s;
+}
+
+.step-line.done {
+  background: #111827;
+}
+
+/* ── LAYOUT ── */
+.page-body {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px 16px 72px;
+}
+
+/* ── BREADCRUMB ── */
+.bc-bar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: .75rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+.bc-bar.visible {
+  display: flex;
+}
+
+.bc-item {
+  color: #111827;
+  font-weight: 700;
+}
+
+.bc-sep {
+  color: var(--border);
+}
+
+/* ── PANEL ── */
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  animation: fadeUp .2s ease both;
+  overflow: visible;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel-hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-hd .ph-icon {
+  font-size: 1.05rem;
+}
+
+.panel-hd h3 {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.panel-hd .ph-cnt {
+  margin-left: auto;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: .67rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+/* ── SEARCHABLE DROPDOWN ── */
+.sd-wrap {
+  position: relative;
+  max-width: 560px;
+}
+
+.sd-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  color: #9CA3AF;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: .88rem;
+  font-family: 'Inter', sans-serif;
+  transition: border-color .15s ease;
+  user-select: none;
+}
+
+.sd-trigger:hover {
+  border-color: #9CA3AF;
+}
+
+.sd-trigger.has-val {
+  color: #111827;
+  font-weight: 600;
+  border-color: #111827;
+  border-width: 2px;
+}
+
+.sd-trigger.open {
+  border-color: #111827;
+  border-width: 2px;
+  color: #111827;
+}
+
+.sd-arrow {
+  font-size: .65rem;
+  color: var(--muted);
+  transition: transform .2s;
+  flex-shrink: 0;
+}
+
+.sd-arrow.open {
+  transform: rotate(180deg);
+}
+
+.sd-dropdown {
+  display: none;
+  position: absolute;
+  z-index: 9999;
+  width: 100%;
+  top: 100%;
+  left: 0;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.08);
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.sd-dropdown.open {
+  display: block;
+}
+
+.sd-search-box {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sd-search-box input {
+  width: 100%;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: .82rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color .15s;
+}
+
+.sd-search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.sd-search-box input::placeholder {
+  color: #9CA3AF;
+}
+
+.sd-list {
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.sd-list::-webkit-scrollbar { width: 4px; }
+.sd-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.sd-opt {
+  padding: 11px 16px;
+  font-size: .85rem;
+  cursor: pointer;
+  color: #374151;
+  transition: background .1s;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.sd-opt:last-child { border-bottom: none; }
+.sd-opt:hover { background: #F9FAFB; color: #111827; font-weight: 500; }
+.sd-opt.sel { background: #F3F4F6; color: #111827; font-weight: 700; border-left: 3px solid #111827; padding-left: 13px; }
+.sd-opt.hidden { display: none; }
+
+.sd-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.sd-footer {
+  padding: 7px 14px;
+  font-size: .7rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* ── COURSE CARDS ── */
+.course-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.course-search-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.course-search-wrap input {
+  width: 100%;
+  max-width: 380px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px 9px 36px;
+  font-size: .83rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color .15s;
+}
+
+.course-search-wrap input:focus {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.course-search-wrap input::placeholder { color: #9CA3AF; }
+
+.cs-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.cc {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  cursor: pointer;
+  min-width: 120px;
+  text-align: center;
+  transition: all .18s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.cc:hover {
+  border-color: #111827;
+  background: #F3F4F6;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.cc.sel {
+  border-color: #111827;
+  border-width: 2px;
+  background: #F3F4F6;
+  box-shadow: none;
+}
+
+.cc .cn {
+  font-weight: 700;
+  font-size: .88rem;
+  color: #111827;
+}
+
+.cc.sel .cn {
+  font-weight: 800;
+  color: #000000;
+}
+
+.cc .cd {
+  font-size: .7rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* ── YEAR / SEM BUTTONS ── */
+.btn-grp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.btn-yr, .btn-sm {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  color: var(--text-2);
+  border-radius: var(--radius-sm);
+  padding: 10px 22px;
+  font-size: .83rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all .18s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-yr:hover, .btn-sm:hover {
+  border-color: #111827;
+  color: #111827;
+  background: #F3F4F6;
+}
+
+.btn-yr.sel, .btn-sm.sel {
+  border-color: #111827;
+  border-width: 2px;
+  background: #111827;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+/* ── SUBJECT + RESOURCES ROW ── */
+.sr-row {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .sr-row { grid-template-columns: 1fr; }
+}
+
+/* subject list */
+.subj-search {
+  width: 100%;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: .83rem;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 12px;
+  outline: none;
+  transition: border-color .15s;
+}
+
+.subj-search:focus {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.subj-search::placeholder { color: #9CA3AF; }
+
+.subj-list {
+  list-style: none;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.subj-list::-webkit-scrollbar { width: 3px; }
+.subj-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.subj-list li {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  margin-bottom: 5px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .81rem;
+  color: var(--text-2);
+  transition: all .12s ease;
+}
+
+.subj-list li:hover {
+  border-color: #111827;
+  color: #111827;
+  background: #F3F4F6;
+}
+
+.subj-list li.sel {
+  border-color: #111827;
+  border-width: 2px;
+  background: #F3F4F6;
+  color: #111827;
+  font-weight: 700;
+}
+
+.subj-list li .sicon {
+  font-size: .8rem;
+  flex-shrink: 0;
+}
+
+/* ── RESOURCE PANEL ── */
+.res-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.res-panel-hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.res-panel-hd h3 {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* category tabs */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.cat-tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+  color: var(--muted);
+  transition: all .15s ease;
+}
+
+.cat-tab:hover {
+  border-color: #111827;
+  color: #111827;
+  background: #F3F4F6;
+}
+
+.cat-tab.active {
+  background: #111827;
+  border-color: #111827;
+  color: #fff;
+  font-weight: 700;
+}
+
+.cat-count {
+  background: rgba(0,0,0,.1);
+  border-radius: 20px;
+  padding: 1px 6px;
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+.cat-tab.active .cat-count {
+  background: rgba(255,255,255,.25);
+}
+
+/* resource cards */
+.res-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  transition: all .15s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.res-card:hover {
+  border-color: #9CA3AF;
+  box-shadow: var(--shadow);
+}
+
+.res-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.res-title {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.res-desc {
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.res-badge {
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: .68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.rb-syllabus  { background: #F3F4F6; color: #111827; border: 1px solid #D1D5DB; }
+.rb-short     { background: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
+.rb-detail    { background: #F0FDFA; color: #0D9488; border: 1px solid #99F6E4; }
+.rb-assign    { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
+.rb-sample    { background: #FFF7ED; color: #EA580C; border: 1px solid #FED7AA; }
+.rb-old       { background: #FDF4FF; color: #9333EA; border: 1px solid #E9D5FF; }
+.rb-other     { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+.file-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.file-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .75rem;
+  color: #111827;
+  text-decoration: none;
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  border-radius: 20px;
+  padding: 4px 12px;
+  transition: all .15s ease;
+  font-weight: 600;
+}
+
+.file-a:hover {
+  background: #111827;
+  border-color: #111827;
+  color: #fff;
+}
+
+/* empty / spinner */
+.empty-msg {
+  color: var(--muted);
+  font-size: .83rem;
+  text-align: center;
+  padding: 48px 0;
+}
+
+.spin {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: #111827;
+  border-radius: 50%;
+  animation: sp .6s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes sp { to { transform: rotate(360deg); } }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 22px;
+  font-size: .72rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+
+/* ── CHATBOT ── */
+.chat-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #111827;
+  color: #fff;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .2s, box-shadow .2s;
+}
+.chat-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(0,0,0,.28);
+}
+
+.chat-window {
+  position: fixed;
+  bottom: 96px;
+  right: 28px;
+  width: 360px;
+  max-height: 520px;
+  background: #fff;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 20px;
+  box-shadow: 0 12px 48px rgba(0,0,0,.14);
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chat-window.open { display: flex; }
+
+.chat-header {
+  background: #111827;
+  color: #fff;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.chat-header .ch-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+.chat-header .ch-info h4 { font-size: .88rem; font-weight: 700; margin: 0; }
+.chat-header .ch-info p  { font-size: .68rem; color: rgba(255,255,255,.6); margin: 0; }
+.chat-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.7);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.chat-close:hover { background: rgba(255,255,255,.15); color: #fff; }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #F9FAFB;
+}
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 4px; }
+
+.msg {
+  max-width: 82%;
+  font-size: .82rem;
+  line-height: 1.5;
+  padding: 10px 14px;
+  border-radius: 14px;
+  word-break: break-word;
+}
+.msg.bot {
+  background: #fff;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+.msg.user {
+  background: #111827;
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+.msg.typing {
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  align-self: flex-start;
+  color: #9CA3AF;
+  font-style: italic;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid #E5E7EB;
+  background: #fff;
+  flex-shrink: 0;
+}
+.chat-input-row input {
+  flex: 1;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: .83rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color .15s;
+}
+.chat-input-row input:focus { border-color: #111827; }
+.chat-input-row input::placeholder { color: #9CA3AF; }
+.chat-send {
+  background: #111827;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .15s;
+}
+.chat-send:hover { background: #374151; }
+
+@media (max-width: 480px) {
+  .chat-window { width: calc(100vw - 32px); right: 16px; bottom: 88px; }
+  .chat-btn    { right: 16px; bottom: 16px; }
+}
+</style>
 </head>
-
 <body>
 
-<div class="navbar">
-
-<div class="menu">☰</div>
-
-<div class="logo">
-🎓 University Syllabus & Assignment System
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-brand">
+    <div class="tb-logo">🎓</div>
+    <h1>Career Bridge System</h1>
+  </div>
 </div>
 
-<div class="nav-right">
-🔍 🔔 👤
+<!-- HERO -->
+<div class="hero">
+
+  <h2>Find Your <span>Study Materials</span></h2>
+  <p>Access your syllabus, notes, assignments, and question papers — all in one place.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">📜 Syllabus</span>
+    <span class="hero-pill">📝 Notes</span>
+    <span class="hero-pill">✏ Assignments</span>
+    <span class="hero-pill">📄 Question Papers</span>
+    <span class="hero-pill">🏢 115 Colleges</span>
+  </div>
 </div>
 
+<!-- STEPPER -->
+<div class="stepper-wrap">
+  <div class="stepper">
+    <div class="step active" id="st1"><div class="snum">1</div><span>University</span></div>
+    <div class="step-line" id="sl1"></div>
+    <div class="step" id="st2"><div class="snum">2</div><span>College</span></div>
+    <div class="step-line" id="sl2"></div>
+    <div class="step" id="st3"><div class="snum">3</div><span>Course</span></div>
+    <div class="step-line" id="sl3"></div>
+    <div class="step" id="st4"><div class="snum">4</div><span>Year</span></div>
+    <div class="step-line" id="sl4"></div>
+    <div class="step" id="st5"><div class="snum">5</div><span>Semester</span></div>
+    <div class="step-line" id="sl5"></div>
+    <div class="step" id="st6"><div class="snum">6</div><span>Subject</span></div>
+  </div>
 </div>
 
+<!-- PAGE BODY -->
+<div class="page-body">
 
-<div class="main-container">
+  <!-- BREADCRUMB -->
+  <div class="bc-bar" id="breadcrumb"></div>
 
-<div class="left-panel">
+  <!-- STEP 1: University -->
+  <div class="panel" id="panel_university">
+    <div class="panel-hd">
+      <span class="ph-icon">🏛</span>
+      <h3>Select University</h3>
+    </div>
+    <div class="sd-wrap" id="sd_university">
+      <div class="sd-trigger" id="uni_display" tabindex="0">
+        <span id="uni_label" style="color:#9CA3AF;">— Select University —</span>
+        <span class="sd-arrow" id="uni_arrow">▼</span>
+      </div>
+      <div class="sd-dropdown" id="uni_dropdown">
+        <div class="sd-search-box">
+          <input id="uni_search" placeholder="🔍  Search university...">
+        </div>
+        <div class="sd-list" id="uni_options">
+          {% for u in universities %}
+          <div class="sd-opt" data-id="{{ u.id }}" data-name="{{ u.name }}">{{ u.name }}</div>
+          {% endfor %}
+        </div>
+      </div>
+      <input type="hidden" id="university_val">
+    </div>
+  </div>
 
-<h2>Select University</h2>
+  <!-- STEP 2: College -->
+  <div class="panel" id="panel_college" style="display:none">
+    <div class="panel-hd">
+      <span class="ph-icon">🏢</span>
+      <h3>Select College</h3>
+      <span class="ph-cnt" id="college_count"></span>
+    </div>
+    <div class="sd-wrap" id="sd_college">
+      <div class="sd-trigger" id="college_display" tabindex="0">
+        <span id="college_label" style="color:#9CA3AF;">— Select College —</span>
+        <span class="sd-arrow" id="college_arrow">▼</span>
+      </div>
+      <div class="sd-dropdown" id="college_dropdown">
+        <div class="sd-search-box">
+          <input id="college_search" placeholder="🔍  Search college name...">
+        </div>
+        <div class="sd-list" id="college_options"></div>
+        <div class="sd-footer" id="college_list_count"></div>
+      </div>
+      <input type="hidden" id="college_val">
+    </div>
+  </div>
 
-<select id="university">
+  <!-- STEP 3: Course -->
+  <div class="panel" id="panel_course" style="display:none">
+    <div class="panel-hd">
+      <span class="ph-icon">📚</span>
+      <h3>Select Course</h3>
+    </div>
+    <div class="course-search-wrap">
+      <span class="cs-icon">🔍</span>
+      <input type="text" id="course_search" placeholder="Search course..." oninput="filterCourses(this.value)">
+    </div>
+    <div class="course-grid" id="courseCards">
+      <span class="spin"></span>
+    </div>
+  </div>
 
-<option value="">Select University</option>
+  <!-- STEP 4: Year -->
+  <div class="panel" id="panel_year" style="display:none">
+    <div class="panel-hd">
+      <span class="ph-icon">📅</span>
+      <h3>Select Year</h3>
+    </div>
+    <div class="btn-grp" id="yearBtns"></div>
+  </div>
 
-{% for u in universities %}
-<option value="{{u.id}}">{{u.name}}</option>
-{% endfor %}
+  <!-- STEP 5: Semester -->
+  <div class="panel" id="panel_semester" style="display:none">
+    <div class="panel-hd">
+      <span class="ph-icon">📖</span>
+      <h3>Select Semester</h3>
+    </div>
+    <div class="btn-grp" id="semBtns"></div>
+  </div>
 
-</select>
+  <!-- STEP 6: Subject + Resources -->
+  <div id="panel_subject_resources" style="display:none">
+    <div class="sr-row">
 
+      <!-- Subject List -->
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-hd">
+          <span class="ph-icon">📘</span>
+          <h3>Select Subject</h3>
+        </div>
+        <input class="subj-search" id="subject_search" placeholder="🔍  Search subject..." oninput="filterSubjects(this.value)">
+        <ul class="subj-list" id="subjectList"></ul>
+      </div>
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Solapur_University.jpg" class="illustration">
+      <!-- Resources -->
+      <div class="res-panel">
+        <div class="res-panel-hd">
+          <span>📂</span>
+          <h3>Study Materials</h3>
+        </div>
 
+        <div class="cat-tabs" id="catTabs" style="display:none">
+          <div class="cat-tab active" data-cat="all">
+            <span>📋</span> All <span class="cat-count" id="cnt_all">0</span>
+          </div>
+          <div class="cat-tab" data-cat="Syllabus">
+            <span>📜</span> Syllabus <span class="cat-count" id="cnt_Syllabus">0</span>
+          </div>
+          <div class="cat-tab" data-cat="Short Notes">
+            <span>📝</span> Short Notes <span class="cat-count" id="cnt_Short Notes">0</span>
+          </div>
+          <div class="cat-tab" data-cat="Detailed Notes">
+            <span>📖</span> Detailed Notes <span class="cat-count" id="cnt_Detailed Notes">0</span>
+          </div>
+          <div class="cat-tab" data-cat="Assignment">
+            <span>✏</span> Assignments <span class="cat-count" id="cnt_Assignment">0</span>
+          </div>
+          <div class="cat-tab" data-cat="Sample Paper">
+            <span>📄</span> Sample Papers <span class="cat-count" id="cnt_Sample Paper">0</span>
+          </div>
+          <div class="cat-tab" data-cat="Old Paper">
+            <span>🗂</span> Old Papers <span class="cat-count" id="cnt_Old Paper">0</span>
+          </div>
+        </div>
 
-<h3>Select College</h3>
+        <div id="resourceList">
+          <p class="empty-msg">← Select a subject to view materials</p>
+        </div>
+      </div>
 
-<select id="college">
-<option>Select College</option>
-</select>
-
-
-<h3>Select Course</h3>
-
-<select id="course">
-<option>Select Course</option>
-</select>
-
-
-<h3>Select Year</h3>
-
-<select id="year">
-<option>Select Year</option>
-</select>
-
-
-<h3>Select Semester</h3>
-
-<select id="semester">
-<option>Select Semester</option>
-</select>
-
-
-<h3>Select Subject</h3>
-
-<select id="subject">
-<option>Select Subject</option>
-</select>
-
-
-<button class="btn" onclick="loadTopics()">Continue</button>
+    </div>
+  </div>
 
 </div>
 
-<div class="right-panel">
-
-<h3>Select Topic</h3>
-
-<div id="topics">
-
-<div class="topic">📄 Syllabus</div>
-<div class="topic">📝 Short Notes</div>
-<div class="topic">📘 Detailed Notes</div>
-<div class="topic">📂 Assignments</div>
-<div class="topic">📊 Sample Papers</div>
-<div class="topic">📁 Old Papers</div>
-
-</div>
-
-</div>
-</div>
-
-
-<footer>
-Privacy Policy | Terms of Service
-</footer>
-
-
+<footer>Career Bridge System &nbsp;·&nbsp; Punyashlok Ahilyadevi Holkar Solapur University &nbsp;·&nbsp; NEP 2020</footer>
 
 <script>
+let bc = { university:'', college:'', course:'', year:'', semester:'', subject:'' };
 
-$("#university").change(function(){
+/* ── BREADCRUMB ── */
+function updateBC() {
+  let parts = [];
+  if (bc.university) parts.push('<span class="bc-item">🏛 ' + bc.university + '</span>');
+  if (bc.college)    parts.push('<span class="bc-item">🏢 ' + bc.college + '</span>');
+  if (bc.course)     parts.push('<span class="bc-item">📚 ' + bc.course + '</span>');
+  if (bc.year)       parts.push('<span class="bc-item">📅 ' + bc.year + '</span>');
+  if (bc.semester)   parts.push('<span class="bc-item">📖 ' + bc.semester + '</span>');
+  if (bc.subject)    parts.push('<span class="bc-item">📘 ' + bc.subject + '</span>');
+  const $bc = $('#breadcrumb');
+  if (parts.length) {
+    $bc.html(parts.join('<span class="bc-sep"> › </span>')).addClass('visible');
+  } else {
+    $bc.removeClass('visible').html('');
+  }
+}
 
-let id=$(this).val()
+/* ── STEPPER ── */
+function setStep(n) {
+  for (let i = 1; i <= 6; i++) {
+    $('#st'+i).removeClass('active done');
+    $('#sl'+i).removeClass('done');
+    if (i < n)  { $('#st'+i).addClass('done'); $('#sl'+i).addClass('done'); }
+    if (i === n) $('#st'+i).addClass('active');
+  }
+}
 
-$.post("/get_colleges",{id:id},function(data){
+function hideFrom(step) {
+  if (step <= 2) { $('#panel_college').hide(); bc.college=bc.course=bc.year=bc.semester=bc.subject=''; resetSD('college'); }
+  if (step <= 3) { $('#panel_course').hide();  bc.course=bc.year=bc.semester=bc.subject=''; }
+  if (step <= 4) { $('#panel_year').hide();    bc.year=bc.semester=bc.subject=''; }
+  if (step <= 5) { $('#panel_semester').hide();bc.semester=bc.subject=''; }
+  if (step <= 6) { $('#panel_subject_resources').hide(); bc.subject=''; currentSubjectId=null; $('#catTabs').hide(); $('#resourceList').html('<p class="empty-msg">← Select a subject to view materials</p>'); }
+  updateBC();
+}
 
-let html='<option>Select College</option>'
+/* ── SEARCHABLE DROPDOWN ── */
+function initSD(sdId, onSelect) {
+  const $trigger  = $('#'+sdId+'_display');
+  const $dropdown = $('#'+sdId+'_dropdown');
+  const $search   = $('#'+sdId+'_search');
+  const $opts     = $('#'+sdId+'_options');
+  const $arrow    = $('#'+sdId+'_arrow');
+  const $label    = $('#'+sdId+'_label');
 
-data.forEach(function(c){
+  $trigger.on('click', function(e) {
+    e.stopPropagation();
+    closeAllSDs(sdId);
+    const isOpen = $dropdown.hasClass('open');
+    $dropdown.toggleClass('open', !isOpen);
+    $trigger.toggleClass('open', !isOpen);
+    $arrow.toggleClass('open', !isOpen);
+    if (!isOpen) { $search.val('').trigger('input').focus(); }
+  });
 
-html+=`<option value="${c.id}">${c.name}</option>`
+  $search.on('input', function() {
+    const q = $(this).val().toLowerCase();
+    let vis = 0;
+    $opts.find('.sd-opt').each(function() {
+      const match = $(this).data('name').toString().toLowerCase().includes(q);
+      $(this).toggleClass('hidden', !match);
+      if (match) vis++;
+    });
+    $opts.find('.sd-empty').remove();
+    if (vis === 0) $opts.append('<div class="sd-empty">No results found</div>');
+    const $foot = $dropdown.find('.sd-footer');
+    if ($foot.length) $foot.text(vis + ' results');
+  });
 
-})
+  $opts.on('click', '.sd-opt', function() {
+    const id   = $(this).data('id');
+    const name = $(this).data('name');
+    $opts.find('.sd-opt').removeClass('sel');
+    $(this).addClass('sel');
+    $label.text(name).css({'color':'#111827','font-weight':'600'});
+    $trigger.addClass('has-val');
+    $dropdown.removeClass('open');
+    $trigger.removeClass('open');
+    $arrow.removeClass('open');
+    $('#'+sdId+'_val').val(id);
+    onSelect(id, name);
+  });
+}
 
-$("#college").html(html)
+function resetSD(name) {
+  $('#'+name+'_label').text('— Select ' + name.charAt(0).toUpperCase() + name.slice(1) + ' —').css('color','#9CA3AF');
+  $('#'+name+'_display').removeClass('has-val');
+  $('#'+name+'_val').val('');
+  $('#'+name+'_options').empty();
+  $('#'+name+'_arrow').removeClass('open');
+  $('#'+name+'_dropdown').removeClass('open');
+}
 
-})
+function closeAllSDs(except) {
+  ['sd_university','sd_college'].forEach(function(id) {
+    if (id !== 'sd_'+except) {
+      $('#'+id.replace('sd_','')+'_dropdown').removeClass('open');
+      $('#'+id.replace('sd_','')+'_arrow').removeClass('open');
+      $('#'+id.replace('sd_','')+'_display').removeClass('open');
+    }
+  });
+}
 
-})
+$(document).on('click', function(e) {
+  if (!$(e.target).closest('[id$="_display"],[id$="_dropdown"]').length) {
+    $('.sd-dropdown').removeClass('open');
+    $('.sd-trigger').removeClass('open');
+    $('.sd-arrow').removeClass('open');
+  }
+});
 
+/* ── INIT UNIVERSITY ── */
+initSD('uni', function(id, name) {
+  hideFrom(2);
+  bc.university = name; updateBC(); setStep(2);
 
+  $.post('/get_colleges', {id: id}, function(data) {
+    let html = '';
+    data.forEach(c => {
+      html += `<div class="sd-opt" data-id="${c.id}" data-name="${c.name}">${c.name}</div>`;
+    });
+    $('#college_options').html(html);
+    $('#college_count').text(data.length + ' colleges');
+    $('#college_list_count').text(data.length + ' colleges');
+    $('#panel_college').show();
+  });
+});
 
-$("#college").change(function(){
+/* ── COLLEGE (dynamic) ── */
+$(document).on('click', '#college_display', function(e) {
+  e.stopPropagation();
+  closeAllSDs('sd_college');
+  const isOpen = $('#college_dropdown').hasClass('open');
+  $('#college_dropdown').toggleClass('open', !isOpen);
+  $(this).toggleClass('open', !isOpen);
+  $('#college_arrow').toggleClass('open', !isOpen);
+  if (!isOpen) $('#college_search').val('').trigger('input').focus();
+});
 
-let id=$(this).val()
+$('#college_search').on('input', function() {
+  const q = $(this).val().toLowerCase();
+  let vis = 0;
+  $('#college_options .sd-opt').each(function() {
+    const match = $(this).data('name').toString().toLowerCase().includes(q);
+    $(this).toggleClass('hidden', !match);
+    if (match) vis++;
+  });
+  $('#college_options .sd-empty').remove();
+  if (vis === 0) $('#college_options').append('<div class="sd-empty">No college found</div>');
+  $('#college_list_count').text(vis + ' colleges');
+});
 
-$.post("/get_courses",{id:id},function(data){
+$(document).on('click', '#college_options .sd-opt', function() {
+  const id   = $(this).data('id');
+  const name = $(this).data('name');
+  $('#college_options .sd-opt').removeClass('sel');
+  $(this).addClass('sel');
+  $('#college_label').text(name).css({'color':'#111827','font-weight':'600'});
+  $('#college_display').addClass('has-val');
+  $('#college_dropdown').removeClass('open');
+  $('#college_arrow').removeClass('open');
+  $('#college_val').val(id);
 
-let html='<option>Select Course</option>'
+  hideFrom(3);
+  bc.college = name; updateBC(); setStep(3);
 
-data.forEach(function(c){
+  $('#courseCards').html('<span class="spin"></span>');
+  $('#panel_course').show();
+  $('#course_search').val('');
 
-html+=`<option value="${c.id}">${c.name}</option>`
+  $.post('/get_courses', {id: id}, function(data) {
+    if (data.length === 0) {
+      $('#courseCards').html('<p style="color:#6B7280;font-size:.82rem;">No courses assigned to this college yet.</p>');
+      return;
+    }
+    let html = '';
+    data.forEach(c => {
+      html += `<div class="cc" data-id="${c.id}" data-name="${c.name}" data-dur="${c.duration||''}">
+        <div class="cn">${c.name}</div>
+        <div class="cd">${c.duration||''}</div>
+      </div>`;
+    });
+    $('#courseCards').html(html);
+  });
+});
 
-})
+/* ── COURSE SEARCH ── */
+function filterCourses(q) {
+  q = q.toLowerCase();
+  $('#courseCards .cc').each(function() {
+    $(this).toggle($(this).data('name').toLowerCase().includes(q));
+  });
+}
 
-$("#course").html(html)
+/* ── COURSE CLICK ── */
+$(document).on('click', '.cc', function() {
+  $('.cc').removeClass('sel');
+  $(this).addClass('sel');
+  const id = $(this).data('id'), name = $(this).data('name');
+  hideFrom(4);
+  bc.course = name; updateBC(); setStep(4);
 
-})
+  $.post('/get_years', {id: id}, function(data) {
+    let html = '';
+    data.forEach(y => { html += `<button class="btn-yr" data-id="${y.id}" data-name="${y.name}">${y.name}</button>`; });
+    $('#yearBtns').html(html);
+    $('#panel_year').show();
+  });
+});
 
-})
+/* ── YEAR CLICK ── */
+$(document).on('click', '.btn-yr', function() {
+  $('.btn-yr').removeClass('sel');
+  $(this).addClass('sel');
+  const id = $(this).data('id'), name = $(this).data('name');
+  hideFrom(5);
+  bc.year = name; updateBC(); setStep(5);
 
+  $.post('/get_semesters', {id: id}, function(data) {
+    let html = '';
+    data.forEach(s => { html += `<button class="btn-sm" data-id="${s.id}" data-name="${s.name}">${s.name}</button>`; });
+    $('#semBtns').html(html);
+    $('#panel_semester').show();
+  });
+});
 
+/* ── SEMESTER CLICK ── */
+$(document).on('click', '.btn-sm', function() {
+  $('.btn-sm').removeClass('sel');
+  $(this).addClass('sel');
+  const id = $(this).data('id'), name = $(this).data('name');
+  hideFrom(6);
+  bc.semester = name; updateBC(); setStep(6);
 
-$("#course").change(function(){
+  $.post('/get_subjects', {id: id}, function(data) {
+    let html = '';
+    data.forEach(s => {
+      html += `<li data-id="${s.id}" data-name="${s.name}"><span class="sicon">📘</span> ${s.name}</li>`;
+    });
+    $('#subjectList').html(html || '<li style="color:#6B7280;cursor:default;border-color:var(--border);">No subjects found</li>');
+    $('#subject_search').val('');
+    $('#panel_subject_resources').show();
+    $('#catTabs').hide();
+    currentSubjectId = null;
+    $('#resourceList').html('<p class="empty-msg">← Select a subject to view materials</p>');
+  });
+});
 
-let id=$(this).val()
+/* ── SUBJECT SEARCH ── */
+function filterSubjects(q) {
+  q = q.toLowerCase();
+  $('#subjectList li').each(function() {
+    $(this).toggle(!$(this).data('name') || $(this).data('name').toLowerCase().includes(q));
+  });
+}
 
-$.post("/get_years",{id:id},function(data){
+/* ── RESOURCES ── */
+let allResources = [];
+let currentSubjectId = null;
 
-let html='<option>Select Year</option>'
+const BADGE_MAP = {
+  'Syllabus':       'rb-syllabus',
+  'Short Notes':    'rb-short',
+  'Detailed Notes': 'rb-detail',
+  'Assignment':     'rb-assign',
+  'Sample Paper':   'rb-sample',
+  'Old Paper':      'rb-old'
+};
 
-data.forEach(function(y){
+function renderResources(data) {
+  if (!data.length) {
+    const cat = $('.cat-tab.active').data('cat');
+    const msg = cat === 'all' ? 'No materials uploaded yet for this subject.' : `No ${cat} uploaded yet.`;
+    $('#resourceList').html(`<p class="empty-msg">${msg}</p>`);
+    return;
+  }
+  const extIcon = {pdf:'📄',doc:'📝',docx:'📝',ppt:'📊',pptx:'📊',mp4:'🎬',zip:'🗜'};
+  let html = '';
+  data.forEach(r => {
+    const badgeCls = BADGE_MAP[r.type] || 'rb-other';
+    const files = r.files.map(f => {
+      const ext = f.name.split('.').pop().toLowerCase();
+      const filePath = f.path.startsWith('static/') ? `/${f.path}` : `/static/uploads/${f.path}`;
+      return `<a class="file-a" href="${filePath}" target="_blank">${extIcon[ext]||'📎'} ${f.name}</a>`;
+    }).join('');
+    html += `<div class="res-card">
+      <div class="res-card-top">
+        <div>
+          <div class="res-title">${r.title}</div>
+          ${r.description ? `<div class="res-desc">${r.description}</div>` : ''}
+        </div>
+        <span class="res-badge ${badgeCls}">${r.type}</span>
+      </div>
+      <div class="file-links">${files || '<span style="font-size:.75rem;color:#6B7280;">No files attached</span>'}</div>
+    </div>`;
+  });
+  $('#resourceList').html(html);
+}
 
-html+=`<option value="${y.id}">${y.name}</option>`
+function updateCatCounts(data) {
+  $('#cnt_all').text(data.length);
+  ['Syllabus','Short Notes','Detailed Notes','Assignment','Sample Paper','Old Paper'].forEach(c => {
+    const cnt = data.filter(r => r.type === c).length;
+    $(`[id="cnt_${c}"]`).text(cnt);
+  });
+}
 
-})
+function loadResources(subjectId, category) {
+  $('#resourceList').html('<div style="text-align:center;padding:36px;"><span class="spin"></span></div>');
+  $.post('/get_resources', {subject_id: subjectId, category: category}, function(data) {
+    renderResources(data);
+  });
+}
 
-$("#year").html(html)
+$(document).on('click', '.cat-tab', function() {
+  $('.cat-tab').removeClass('active');
+  $(this).addClass('active');
+  if (!currentSubjectId) return;
+  loadResources(currentSubjectId, $(this).data('cat'));
+});
 
-})
+$(document).on('click', '#subjectList li', function() {
+  if (!$(this).data('id')) return;
+  $('#subjectList li').removeClass('sel');
+  $(this).addClass('sel');
+  const id = $(this).data('id'), name = $(this).data('name');
+  bc.subject = name; updateBC();
+  currentSubjectId = id;
+  $('.cat-tab').removeClass('active');
+  $('.cat-tab[data-cat="all"]').addClass('active');
+  $('#catTabs').show();
+  $('#resourceList').html('<div style="text-align:center;padding:36px;"><span class="spin"></span></div>');
+  $.post('/get_resources', {subject_id: id, category: 'all'}, function(data) {
+    allResources = data;
+    updateCatCounts(data);
+    renderResources(data);
+  });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-})
+<!-- CHATBOT HTML -->
+<button class="chat-btn" onclick="toggleChat()" title="AI Assistant">🤖</button>
 
-
-
-$("#year").change(function(){
-
-let id=$(this).val()
-
-$.post("/get_semesters",{id:id},function(data){
-
-let html='<option>Select Semester</option>'
-
-data.forEach(function(s){
-
-html+=`<option value="${s.id}">${s.name}</option>`
-
-})
-
-$("#semester").html(html)
-
-})
-
-})
-
-
-
-$("#semester").change(function(){
-
-let id=$(this).val()
-
-$.post("/get_subjects",{id:id},function(data){
-
-let html='<option>Select Subject</option>'
-
-data.forEach(function(s){
-
-html+=`<option value="${s.id}">${s.name}</option>`
-
-})
-
-$("#subject").html(html)
-
-})
-
-})
-function loadTopics(){
-
-let subject_id = $("#subject").val()
-
-$.post("/get_materials",{subject_id:subject_id},function(data){
-
-let html=""
-
-data.forEach(function(m){
-
-html+=`
-<div class="topic">
-📄 ${m.title}
-<br>
-<a href="/${m.file}" download>Download</a>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="ch-icon">🤖</div>
+    <div class="ch-info">
+      <h4>Career Bridge AI</h4>
+      <p>Courses, Colleges, Subjects — poochho kuch bhi</p>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">Namaste! 👋 Main Career Bridge AI hoon.<br>Poochho — kaunsa course kahan hai, subjects kya hain, ya koi bhi help chahiye!</div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Kuch poochho..." onkeydown="if(event.key==='Enter') sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
 </div>
-`
 
-})
+<script>
+function toggleChat() {
+  const w = document.getElementById('chatWindow');
+  w.classList.toggle('open');
+  if (w.classList.contains('open')) {
+    document.getElementById('chatInput').focus();
+  }
+}
 
-$("#topics").html(html)
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg   = input.value.trim();
+  if (!msg) return;
 
-})
+  const box = document.getElementById('chatMessages');
 
+  // User message
+  box.innerHTML += `<div class="msg user">${msg}</div>`;
+  input.value = '';
+  box.scrollTop = box.scrollHeight;
+
+  // Typing indicator
+  const typingId = 'typing_' + Date.now();
+  box.innerHTML += `<div class="msg typing" id="${typingId}">AI soch raha hai...</div>`;
+  box.scrollTop = box.scrollHeight;
+
+  fetch('/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: msg })
+  })
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById(typingId).remove();
+    box.innerHTML += `<div class="msg bot">${data.reply.replace(/\n/g,'<br>')}</div>`;
+    box.scrollTop = box.scrollHeight;
+  })
+  .catch(() => {
+    document.getElementById(typingId).remove();
+    box.innerHTML += `<div class="msg bot">Kuch error hua, dobara try karo.</div>`;
+    box.scrollTop = box.scrollHeight;
+  });
 }
 </script>
-
 </body>
 </html>

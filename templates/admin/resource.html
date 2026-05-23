@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Resource – Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    background: #F9FAFB;
+    font-family: 'Inter', sans-serif;
+    color: #111827;
+    min-height: 100vh;
+  }
+
+  .page-wrapper {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+  }
+
+  /* Page header */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .page-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #374151;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-back:hover {
+    background: #F3F4F6;
+    border-color: #D1D5DB;
+    color: #111827;
+  }
+
+  /* Flash */
+  .flash-area { margin-bottom: 20px; }
+  .flash-area .alert {
+    border-radius: 10px;
+    font-size: 0.875rem;
+    padding: 10px 16px;
+    border: none;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9CA3AF;
+    margin-bottom: 10px;
+    margin-top: 0;
+  }
+
+  /* Card */
+  .ui-card {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .ui-card-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #111827;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ui-card-header .header-icon {
+    width: 30px;
+    height: 30px;
+    background: #EFF6FF;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9375rem;
+  }
+  .ui-card-body {
+    padding: 24px;
+  }
+
+  /* Form */
+  .form-label-custom {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+  .form-control-custom,
+  .form-select-custom {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 0.875rem;
+    font-family: 'Inter', sans-serif;
+    color: #111827;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .form-select-custom {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+  .form-control-custom:focus,
+  .form-select-custom:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+  .form-control-custom::placeholder { color: #9CA3AF; }
+
+  .file-input-wrap {
+    position: relative;
+  }
+  .file-input-wrap input[type="file"] {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 0.8125rem;
+    font-family: 'Inter', sans-serif;
+    color: #374151;
+    background: #F9FAFB;
+    border: 1.5px dashed #D1D5DB;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .file-input-wrap input[type="file"]:hover {
+    border-color: #2563EB;
+    background: #EFF6FF;
+  }
+  .file-hint {
+    font-size: 0.75rem;
+    color: #9CA3AF;
+    margin-top: 5px;
+  }
+
+  .btn-upload {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 22px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    background: #2563EB;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s;
+  }
+  .btn-upload:hover { background: #1D4ED8; }
+
+  /* Existing resources table */
+  .resources-table-wrap { overflow-x: auto; }
+  .resources-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .resources-table thead th {
+    padding: 10px 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6B7280;
+    background: #F9FAFB;
+    border-bottom: 1px solid #E5E7EB;
+    white-space: nowrap;
+  }
+  .resources-table tbody td {
+    padding: 13px 16px;
+    font-size: 0.875rem;
+    color: #374151;
+    border-bottom: 1px solid #F3F4F6;
+    vertical-align: middle;
+  }
+  .resources-table tbody tr:last-child td { border-bottom: none; }
+  .resources-table tbody tr:hover td { background: #FAFAFA; }
+
+  .row-num { font-size: 0.8125rem; color: #9CA3AF; font-weight: 500; }
+  .resource-title { font-weight: 600; color: #111827; }
+  .subject-name { color: #6B7280; font-size: 0.8125rem; }
+
+  /* Type badges */
+  .type-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .badge-syllabus       { background: #EFF6FF; color: #2563EB; }
+  .badge-short-notes    { background: #F0FDF4; color: #16A34A; }
+  .badge-detailed-notes { background: #F0FDFA; color: #0D9488; }
+  .badge-assignment     { background: #FFFBEB; color: #D97706; }
+  .badge-sample-paper   { background: #FFF7ED; color: #EA580C; }
+  .badge-old-paper      { background: #F5F3FF; color: #7C3AED; }
+
+  /* File links */
+  .file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #2563EB;
+    text-decoration: none;
+    padding: 2px 0;
+    margin-bottom: 2px;
+  }
+  .file-link:hover { color: #1D4ED8; text-decoration: underline; }
+  .file-link svg { flex-shrink: 0; opacity: 0.7; }
+
+  /* Delete button */
+  .btn-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #DC2626;
+    background: #fff;
+    border: 1px solid #FECACA;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .btn-delete:hover { background: #FEF2F2; border-color: #FCA5A5; }
+  .btn-delete form { margin: 0; padding: 0; }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #9CA3AF;
+    font-size: 0.875rem;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">Upload Resource</h1>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn-back">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Dashboard
+    </a>
+  </div>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-area">
+      {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }} py-2">{{ msg }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Upload Form Card -->
+  <p class="section-label">New Resource</p>
+  <div class="ui-card">
+    <div class="ui-card-header">
+      <span class="header-icon">📤</span>
+      Upload New Resource
+    </div>
+    <div class="ui-card-body">
+      <form method="POST" enctype="multipart/form-data">
+        <div class="row g-3">
+          <!-- Title -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Title <span style="color:#DC2626;">*</span></label>
+            <input type="text" name="title" class="form-control-custom" placeholder="e.g. Unit 1 Notes" required>
+          </div>
+
+          <!-- Resource Type -->
+          <div class="col-md-3">
+            <label class="form-label-custom">Resource Type <span style="color:#DC2626;">*</span></label>
+            <select name="resource_type" class="form-select-custom" required>
+              <option value="">Select Type</option>
+              <option value="Syllabus">Syllabus</option>
+              <option value="Short Notes">Short Notes</option>
+              <option value="Detailed Notes">Detailed Notes</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Sample Paper">Sample Paper</option>
+              <option value="Old Paper">Old Paper</option>
+            </select>
+          </div>
+
+          <!-- Subject -->
+          <div class="col-md-3">
+            <label class="form-label-custom">Subject <span style="color:#DC2626;">*</span></label>
+            <select name="subject_id" class="form-select-custom" required>
+              <option value="">Select Subject</option>
+              {% for sub in subjects %}
+              <option value="{{ sub.id }}">{{ sub.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Description -->
+          <div class="col-12">
+            <label class="form-label-custom">Description <span style="color:#9CA3AF;font-weight:400;">(optional)</span></label>
+            <input type="text" name="description" class="form-control-custom" placeholder="Brief description of this resource">
+          </div>
+
+          <!-- File Upload -->
+          <div class="col-12">
+            <label class="form-label-custom">Files</label>
+            <div class="file-input-wrap">
+              <input type="file" name="files" multiple>
+            </div>
+            <p class="file-hint">PDF, DOC, PPT, ZIP allowed. You can select multiple files.</p>
+          </div>
+
+          <!-- Submit -->
+          <div class="col-12 pt-1">
+            <button type="submit" class="btn-upload">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 7l-4-4-4 4M12 3v13"/></svg>
+              Upload Resource
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Existing Resources -->
+  <p class="section-label">Existing Resources</p>
+  <div class="ui-card">
+    <div class="ui-card-header">
+      <span class="header-icon">📂</span>
+      All Resources
+    </div>
+    <div class="resources-table-wrap">
+      <table class="resources-table">
+        <thead>
+          <tr>
+            <th style="width:44px;">#</th>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Subject</th>
+            <th>Files</th>
+            <th style="width:90px; text-align:center;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in resources %}
+          <tr>
+            <td><span class="row-num">{{ loop.index }}</span></td>
+            <td><span class="resource-title">{{ r.title }}</span></td>
+            <td>
+              {% if r.resource_type == 'Syllabus' %}
+                <span class="type-badge badge-syllabus">Syllabus</span>
+              {% elif r.resource_type == 'Short Notes' %}
+                <span class="type-badge badge-short-notes">Short Notes</span>
+              {% elif r.resource_type == 'Detailed Notes' %}
+                <span class="type-badge badge-detailed-notes">Detailed Notes</span>
+              {% elif r.resource_type == 'Assignment' %}
+                <span class="type-badge badge-assignment">Assignment</span>
+              {% elif r.resource_type == 'Sample Paper' %}
+                <span class="type-badge badge-sample-paper">Sample Paper</span>
+              {% elif r.resource_type == 'Old Paper' %}
+                <span class="type-badge badge-old-paper">Old Paper</span>
+              {% else %}
+                <span class="type-badge badge-syllabus">{{ r.resource_type }}</span>
+              {% endif %}
+            </td>
+            <td><span class="subject-name">{{ r.subject.name }}</span></td>
+            <td>
+              {% for f in r.files %}
+              <a href="/static/uploads/{{ f.file_name }}" target="_blank" class="file-link d-block">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+                {{ f.file_name }}
+              </a>
+              {% endfor %}
+            </td>
+            <td style="text-align:center;">
+              <form method="POST" action="{{ url_for('admin.delete_resource', rid=r.id) }}" onsubmit="return confirm('Delete this resource?')" style="margin:0;">
+                <button type="submit" class="btn-delete">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+                  Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6">
+              <div class="empty-state">No resources uploaded yet.</div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

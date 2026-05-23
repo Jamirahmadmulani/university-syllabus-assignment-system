@@ -1,115 +1,942 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #f8f9fa;
-        }
-        .admin-container {
-            max-width: 1200px;
-            margin: 50px auto;
-            padding: 20px;
-        }
-        .card-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        .card-custom {
-            flex: 1 1 250px;
-            text-align: center;
-            padding: 30px 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            background: #ffffff;
-            transition: transform 0.2s, box-shadow 0.2s;
-            text-decoration: none;
-            color: #000;
-        }
-        .card-custom:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-        .card-custom h2 {
-            font-size: 2rem;
-        }
-        .logout {
-            background-color: #dc3545;
-            color: #fff !important;
-        }
-        .stats {
-            margin-top: 50px;
-            padding: 20px;
-            background: #ffffff;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        .stats p {
-            font-size: 1.2rem;
-            margin: 10px 0;
-        }
-        .btn-card {
-            margin-top: 15px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Bridge System — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #F9FAFB;
+  color: #111827;
+  min-height: 100vh;
+  display: flex;
+  overflow-x: hidden;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+}
+
+.sb-top {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.sb-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.sb-logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #2563EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.sb-logo-text h2 {
+  font-size: .88rem;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.sb-logo-text p {
+  font-size: .65rem;
+  color: #6B7280;
+  margin-top: 2px;
+}
+
+.sb-nav {
+  flex: 1;
+  padding: 12px 10px;
+  overflow-y: auto;
+}
+
+.sb-nav::-webkit-scrollbar { width: 3px; }
+.sb-nav::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 3px; }
+
+.nav-label {
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+  padding: 12px 10px 5px;
+}
+
+.nav-a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #6B7280;
+  font-size: .82rem;
+  font-weight: 500;
+  transition: background .15s, color .15s;
+  margin-bottom: 1px;
+}
+
+.nav-a:hover {
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+.nav-a.active {
+  background: #2563EB;
+  color: #ffffff;
+}
+
+.nav-a .ni {
+  font-size: .95rem;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-a .nb {
+  margin-left: auto;
+  background: rgba(0,0,0,.06);
+  color: inherit;
+  font-size: .63rem;
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.nav-a.active .nb {
+  background: rgba(255,255,255,.25);
+  color: #ffffff;
+}
+
+.sb-foot {
+  padding: 12px 10px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.logout-a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  color: #E11D48;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+
+.logout-a:hover {
+  background: #FFE4E6;
+  color: #BE123C;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tb-left h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.tb-left p {
+  font-size: .7rem;
+  color: #6B7280;
+  margin-top: 2px;
+}
+
+.tb-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tb-badge {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  font-size: .68rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.tb-badge span {
+  color: #2563EB;
+  font-weight: 700;
+}
+
+.tb-admin-info {
+  text-align: right;
+}
+
+.tb-admin-info .name {
+  font-size: .78rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.tb-admin-info .role {
+  font-size: .63rem;
+  color: #6B7280;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2563EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .78rem;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* ── BODY ── */
+.body {
+  padding: 26px 28px;
+  flex: 1;
+}
+
+/* ── STATUS BAR ── */
+.status-bar {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+  border-left: 3px solid #22C55E;
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,.4); }
+  50%       { box-shadow: 0 0 0 6px transparent; }
+}
+
+.status-text {
+  font-size: .78rem;
+  color: #6B7280;
+}
+
+.status-text b {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* ── SECTION HEADER ── */
+.sec-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sec-hd h2 {
+  font-size: .88rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.sec-hd p {
+  font-size: .7rem;
+  color: #6B7280;
+}
+
+/* ── STATS GRID ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.sc {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 18px 16px;
+  cursor: default;
+  transition: box-shadow .2s, transform .2s;
+}
+
+.sc:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,.07);
+  transform: translateY(-2px);
+}
+
+.sc-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.sc-n {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.sc-l {
+  font-size: .68rem;
+  color: #6B7280;
+  margin-top: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* card color variants */
+.c1 .sc-icon { background: #EFF6FF; color: #2563EB; }
+.c2 .sc-icon { background: #F0FDF4; color: #16A34A; }
+.c3 .sc-icon { background: #F5F3FF; color: #7C3AED; }
+.c4 .sc-icon { background: #FFF7ED; color: #EA580C; }
+.c5 .sc-icon { background: #F0FDFA; color: #0D9488; }
+.c6 .sc-icon { background: #FDF4FF; color: #C026D3; }
+.c7 .sc-icon { background: #FFF1F2; color: #E11D48; }
+
+/* ── TWO-COLUMN CARDS ── */
+.act-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.act-card {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.act-card h3 {
+  font-size: .82rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.act-card h3 .card-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+/* progress bars */
+.prog-row { margin-top: 4px; }
+
+.prog-item { margin-bottom: 14px; }
+.prog-item:last-child { margin-bottom: 0; }
+
+.prog-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: .72rem;
+  margin-bottom: 6px;
+}
+
+.prog-label span:first-child { color: #374151; font-weight: 500; }
+.prog-label span:last-child  { color: #111827; font-weight: 700; }
+
+.prog-bar {
+  height: 5px;
+  background: #F3F4F6;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 1s ease;
+}
+
+/* system structure list */
+.act-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.act-item:last-child { border-bottom: none; }
+
+.act-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.act-info { flex: 1; }
+.act-info p { font-size: .78rem; color: #374151; font-weight: 500; }
+
+.act-val {
+  font-size: .82rem;
+  font-weight: 700;
+  color: #111827;
+  min-width: 28px;
+  text-align: right;
+}
+
+/* ── QUICK ACTIONS ── */
+.mgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.mc {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 20px 18px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow .2s, transform .2s, border-color .2s;
+  position: relative;
+}
+
+.mc:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  transform: translateY(-3px);
+  border-color: #BFDBFE;
+}
+
+.mc-arr {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #EFF6FF;
+  color: #2563EB;
+  font-size: .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity .2s, transform .2s;
+}
+
+.mc:hover .mc-arr { opacity: 1; transform: translate(0, 0); }
+
+.mc-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.mc-body .mc-t {
+  font-size: .86rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.mc-body .mc-d {
+  font-size: .7rem;
+  color: #6B7280;
+  margin-top: 3px;
+  line-height: 1.5;
+}
+
+.mc-cnt {
+  font-size: .66rem;
+  color: #374151;
+  background: #F3F4F6;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  align-self: flex-start;
+  border: 1px solid #E5E7EB;
+}
+
+/* action card icon colors */
+.m1 .mc-icon { background: #EFF6FF; color: #2563EB; }
+.m2 .mc-icon { background: #F0FDF4; color: #16A34A; }
+.m3 .mc-icon { background: #F5F3FF; color: #7C3AED; }
+.m4 .mc-icon { background: #FFF7ED; color: #EA580C; }
+.m5 .mc-icon { background: #F0FDFA; color: #0D9488; }
+.m6 .mc-icon { background: #FDF4FF; color: #C026D3; }
+.m7 .mc-icon { background: #EEF2FF; color: #4338CA; }
+.m8 .mc-icon { background: #FFF1F2; color: #E11D48; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .main { margin-left: 0; }
+  .act-row { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-<div class="admin-container">
-    <h1 class="text-center mb-5">Admin Dashboard</h1>
 
-    <div class="card-container">
-        <div class="card-custom">
-            🏫 <h2>Manage Universities</h2>
-            <a href="{{ url_for('admin.manage_university') }}" class="btn btn-primary btn-card">Go</a>
-        </div>
-        <div class="card-custom">
-            🏢 <h2>Manage Colleges</h2>
-            <a href="{{ url_for('admin.manage_college') }}" class="btn btn-primary btn-card">Go</a>
-        </div>
-        <div class="card-custom">
-            📚 <h2>Manage Courses</h2>
-            <a href="{{ url_for('admin.manage_course') }}" class="btn btn-primary btn-card">Go</a>
-        </div>
-        <div class="card-custom">
-            📅 <h2>Manage Years</h2>
-            <a href="{{ url_for('admin.manage_year') }}" class="btn btn-primary btn-card">Go</a>
-        </div>
-        <div class="card-custom">
-            📖 <h2>Manage Semesters</h2>
-            <a href="{{ url_for('admin.manage_semester') }}" class="btn btn-primary btn-card">Go</a>
-        </div>
-        <div class="card-custom">
-            📘 <h2>Manage Subjects</h2>
-            <a href="{{ url_for('admin.manage_subject') }}" class="btn btn-primary btn-card">Go</a>
-        </div>
-        <div class="card-custom">
-            📂 <h2>Upload Study Material</h2>
-            <a href="{{ url_for('admin.manage_material') }}" class="btn btn-primary btn-card">Go</a>
-        </div>
-        <div class="card-custom logout">
-            🚪 <h2>Logout</h2>
-            <a href="{{ url_for('admin.logout') }}" class="btn btn-light btn-card">Exit</a>
-        </div>
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <div class="sb-logo-text">
+        <h2>Career Bridge</h2>
+        <p>Solapur University Admin</p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="nav-label">Overview</div>
+    <a href="{{ url_for('admin.dashboard') }}" class="nav-a active">
+      <span class="ni">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </span>
+      Dashboard
+    </a>
+
+    <div class="nav-label">Academic Setup</div>
+
+    <a href="{{ url_for('admin.manage_university') }}" class="nav-a">
+      <span class="ni">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14M9 21v-6h6v6"/></svg>
+      </span>
+      Universities
+      <span class="nb">{{ total_university }}</span>
+    </a>
+
+    <a href="{{ url_for('admin.manage_college') }}" class="nav-a">
+      <span class="ni">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      Colleges
+      <span class="nb">{{ total_college }}</span>
+    </a>
+
+    <a href="{{ url_for('admin.manage_course') }}" class="nav-a">
+      <span class="ni">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      Courses
+      <span class="nb">{{ total_course }}</span>
+    </a>
+
+    <a href="{{ url_for('admin.manage_year') }}" class="nav-a">
+      <span class="ni">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </span>
+      Years
+      <span class="nb">{{ total_years }}</span>
+    </a>
+
+    <a href="{{ url_for('admin.manage_semester') }}" class="nav-a">
+      <span class="ni">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </span>
+      Semesters
+      <span class="nb">{{ total_semesters }}</span>
+    </a>
+
+    <a href="{{ url_for('admin.manage_subject') }}" class="nav-a">
+      <span class="ni">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </span>
+      Subjects
+      <span class="nb">{{ total_subjects }}</span>
+    </a>
+
+    <div class="nav-label">Content</div>
+
+    <a href="{{ url_for('admin.manage_college_course') }}" class="nav-a">
+      <span class="ni">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </span>
+      College–Course Map
+    </a>
+
+    <a href="{{ url_for('admin.manage_resource') }}" class="nav-a">
+      <span class="ni">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </span>
+      Resources
+      <span class="nb">{{ total_resources }}</span>
+    </a>
+  </nav>
+
+  <div class="sb-foot">
+    <a href="{{ url_for('admin.logout') }}" class="logout-a">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </a>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-left">
+      <h1>Dashboard</h1>
+      <p>Punyashlok Ahilyadevi Holkar Solapur University</p>
+    </div>
+    <div class="tb-right">
+      <div class="tb-badge">NEP 2020 &nbsp;·&nbsp; AY <span>2024–25</span></div>
+      <div class="tb-admin-info">
+        <div class="name">Administrator</div>
+        <div class="role">Super Admin</div>
+      </div>
+      <div class="avatar">A</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <div class="pulse"></div>
+      <div class="status-text">
+        System <b>Online</b> &ensp;·&ensp;
+        <b>{{ total_college }}</b> Colleges &ensp;·&ensp;
+        <b>{{ total_subjects }}</b> Subjects &ensp;·&ensp;
+        <b>{{ total_resources }}</b> Resources Uploaded
+      </div>
     </div>
 
-    <div class="stats mt-5">
-        <h3 class="mb-4 text-center">Statistics</h3>
-        <p>Total Universities: {{ total_university }}</p>
-        <p>Total Colleges: {{ total_college }}</p>
-        <p>Total Courses: {{ total_course }}</p>
-        <p>Total Years: {{ total_years }}</p>
-        <p>Total Semesters: {{ total_semesters }}</p>
-        <p>Total Subjects: {{ total_subjects }}</p>
-        <p>Total Materials: {{ total_materials }}</p>
+    <!-- STATS -->
+    <div class="sec-hd">
+      <h2>System Overview</h2>
+      <p>Live database counts</p>
     </div>
-</div>
+    <div class="stats">
+      <div class="sc c1">
+        <div class="sc-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14M9 21v-6h6v6"/></svg>
+        </div>
+        <div class="sc-n">{{ total_university }}</div>
+        <div class="sc-l">Universities</div>
+      </div>
+      <div class="sc c2">
+        <div class="sc-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="sc-n">{{ total_college }}</div>
+        <div class="sc-l">Colleges</div>
+      </div>
+      <div class="sc c3">
+        <div class="sc-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div class="sc-n">{{ total_course }}</div>
+        <div class="sc-l">Courses</div>
+      </div>
+      <div class="sc c4">
+        <div class="sc-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="sc-n">{{ total_years }}</div>
+        <div class="sc-l">Years</div>
+      </div>
+      <div class="sc c5">
+        <div class="sc-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="sc-n">{{ total_semesters }}</div>
+        <div class="sc-l">Semesters</div>
+      </div>
+      <div class="sc c6">
+        <div class="sc-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="sc-n">{{ total_subjects }}</div>
+        <div class="sc-l">Subjects</div>
+      </div>
+      <div class="sc c7">
+        <div class="sc-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="sc-n">{{ total_resources }}</div>
+        <div class="sc-l">Resources</div>
+      </div>
+    </div>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- COVERAGE + STRUCTURE -->
+    <div class="act-row">
+
+      <!-- Coverage Overview -->
+      <div class="act-card">
+        <h3>
+          <span class="card-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </span>
+          Coverage Overview
+        </h3>
+        <div class="prog-row">
+          <div class="prog-item">
+            <div class="prog-label">
+              <span>Colleges Mapped</span>
+              <span>{{ total_college }}</span>
+            </div>
+            <div class="prog-bar">
+              <div class="prog-fill" style="width:100%;background:#2563EB;"></div>
+            </div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-label">
+              <span>Subjects Covered</span>
+              <span>{{ total_subjects }}</span>
+            </div>
+            <div class="prog-bar">
+              <div class="prog-fill" style="width:88%;background:#7C3AED;"></div>
+            </div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-label">
+              <span>Resources Uploaded</span>
+              <span>{{ total_resources }}</span>
+            </div>
+            <div class="prog-bar">
+              <div class="prog-fill" style="width:{% if total_subjects > 0 %}{{ [[( total_resources / total_subjects * 100 )|int, 100]|min, 0]|max }}{% else %}0{% endif %}%;background:#DB2777;"></div>
+            </div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-label">
+              <span>Semesters Active</span>
+              <span>{{ total_semesters }}</span>
+            </div>
+            <div class="prog-bar">
+              <div class="prog-fill" style="width:95%;background:#0D9488;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Structure -->
+      <div class="act-card">
+        <h3>
+          <span class="card-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </span>
+          System Structure
+        </h3>
+        {% set items = [
+          ('Universities', total_university, '#2563EB'),
+          ('Colleges',     total_college,    '#16A34A'),
+          ('Courses',      total_course,     '#7C3AED'),
+          ('Years',        total_years,      '#EA580C'),
+          ('Semesters',    total_semesters,  '#0D9488'),
+          ('Subjects',     total_subjects,   '#C026D3'),
+          ('Resources',    total_resources,  '#E11D48'),
+        ] %}
+        {% for label, val, color in items %}
+        <div class="act-item">
+          <div class="act-dot" style="background:{{ color }};"></div>
+          <div class="act-info"><p>{{ label }}</p></div>
+          <div class="act-val">{{ val }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="sec-hd">
+      <h2>Quick Actions</h2>
+      <p>Manage everything from here</p>
+    </div>
+    <div class="mgrid">
+
+      <a href="{{ url_for('admin.manage_university') }}" class="mc m1">
+        <span class="mc-arr">↗</span>
+        <div class="mc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14M9 21v-6h6v6"/></svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-t">Universities</div>
+          <div class="mc-d">Add or update affiliated universities</div>
+        </div>
+        <div class="mc-cnt">{{ total_university }} records</div>
+      </a>
+
+      <a href="{{ url_for('admin.manage_college') }}" class="mc m2">
+        <span class="mc-arr">↗</span>
+        <div class="mc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-t">Colleges</div>
+          <div class="mc-d">Manage all {{ total_college }} affiliated colleges</div>
+        </div>
+        <div class="mc-cnt">{{ total_college }} records</div>
+      </a>
+
+      <a href="{{ url_for('admin.manage_course') }}" class="mc m3">
+        <span class="mc-arr">↗</span>
+        <div class="mc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-t">Courses</div>
+          <div class="mc-d">B.A., B.Com., BCA, BBA and global courses</div>
+        </div>
+        <div class="mc-cnt">{{ total_course }} records</div>
+      </a>
+
+      <a href="{{ url_for('admin.manage_year') }}" class="mc m4">
+        <span class="mc-arr">↗</span>
+        <div class="mc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-t">Years</div>
+          <div class="mc-d">Academic year structure per course</div>
+        </div>
+        <div class="mc-cnt">{{ total_years }} records</div>
+      </a>
+
+      <a href="{{ url_for('admin.manage_semester') }}" class="mc m5">
+        <span class="mc-arr">↗</span>
+        <div class="mc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-t">Semesters</div>
+          <div class="mc-d">Semester-wise structure per year</div>
+        </div>
+        <div class="mc-cnt">{{ total_semesters }} records</div>
+      </a>
+
+      <a href="{{ url_for('admin.manage_subject') }}" class="mc m6">
+        <span class="mc-arr">↗</span>
+        <div class="mc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-t">Subjects</div>
+          <div class="mc-d">NEP 2024–25 subjects for all courses</div>
+        </div>
+        <div class="mc-cnt">{{ total_subjects }} records</div>
+      </a>
+
+      <a href="{{ url_for('admin.manage_college_course') }}" class="mc m7">
+        <span class="mc-arr">↗</span>
+        <div class="mc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-t">College–Course Map</div>
+          <div class="mc-d">Link colleges to their offered courses</div>
+        </div>
+        <div class="mc-cnt">270+ mappings</div>
+      </a>
+
+      <a href="{{ url_for('admin.manage_resource') }}" class="mc m8">
+        <span class="mc-arr">↗</span>
+        <div class="mc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-t">Upload Resources</div>
+          <div class="mc-d">Syllabus, Notes, Papers, Assignments</div>
+        </div>
+        <div class="mc-cnt">{{ total_resources }} uploaded</div>
+      </a>
+
+    </div>
+
+  </div><!-- /body -->
+</div><!-- /main -->
+
 </body>
 </html>

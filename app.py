@@ -9,8 +9,12 @@ app = Flask(__name__)
 # Load configuration
 app.config.from_object("config")
 
+# Gemini API key env mein set karo
+os.environ["GROQ_API_KEY"] = app.config.get("GROQ_API_KEY", "")
+
 # Initialize Database
 db.init_app(app)
+
 
 # Register Blueprints
 app.register_blueprint(student_bp)

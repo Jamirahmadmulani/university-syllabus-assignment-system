@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College – Course Mapping</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    background: #F9FAFB;
+    font-family: 'Inter', sans-serif;
+    color: #111827;
+    min-height: 100vh;
+  }
+
+  .page-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+  }
+
+  /* Page header */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .page-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .page-title span {
+    color: #2563EB;
+  }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #374151;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-back:hover {
+    background: #F3F4F6;
+    border-color: #D1D5DB;
+    color: #111827;
+  }
+
+  /* Flash alerts */
+  .flash-area { margin-bottom: 20px; }
+  .flash-area .alert {
+    border-radius: 10px;
+    font-size: 0.875rem;
+    padding: 10px 16px;
+    border: none;
+  }
+
+  /* Card */
+  .ui-card {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+  .ui-card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ui-card-header .header-icon {
+    width: 28px;
+    height: 28px;
+    background: #EFF6FF;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+  }
+
+  /* College list */
+  .college-search-wrap {
+    padding: 12px 14px;
+    border-bottom: 1px solid #E5E7EB;
+  }
+  .college-search {
+    width: 100%;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 8px 12px 8px 36px;
+    font-size: 0.8125rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    background: #F9FAFB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8' stroke='%239CA3AF' stroke-width='2'/%3E%3Cpath stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' d='M21 21l-4.35-4.35'/%3E%3C/svg%3E") no-repeat 12px center;
+    transition: border-color 0.15s;
+  }
+  .college-search:focus {
+    border-color: #2563EB;
+    background-color: #fff;
+  }
+
+  .college-list {
+    max-height: 460px;
+    overflow-y: auto;
+  }
+  .college-row {
+    padding: 12px 18px;
+    border-bottom: 1px solid #F3F4F6;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .college-row:last-child { border-bottom: none; }
+  .college-row:hover { background: #EFF6FF; }
+  .college-row.active-row {
+    background: #2563EB;
+    border-bottom-color: #2563EB;
+  }
+  .college-row.active-row .college-name { color: #fff; }
+  .college-row.active-row .mapping-badge {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+  .college-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+  .mini-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .mapping-badge {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    background: #EFF6FF;
+    color: #2563EB;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  /* Course area */
+  .course-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    color: #9CA3AF;
+    text-align: center;
+    font-size: 0.875rem;
+  }
+  .course-empty svg { margin-bottom: 12px; opacity: 0.4; }
+
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    padding: 18px;
+  }
+
+  .course-box {
+    border: 1.5px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    user-select: none;
+    text-align: center;
+    background: #fff;
+  }
+  .course-box:hover {
+    border-color: #93C5FD;
+    background: #EFF6FF;
+  }
+  .course-box.selected {
+    border-color: #2563EB;
+    background: #EFF6FF;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+  .course-box input[type="checkbox"] { display: none; }
+  .course-box .course-check {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #D1D5DB;
+    border-radius: 5px;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .course-box.selected .course-check {
+    background: #2563EB;
+    border-color: #2563EB;
+  }
+  .course-check-tick {
+    display: none;
+    width: 10px;
+    height: 10px;
+  }
+  .course-box.selected .course-check-tick { display: block; }
+  .course-box .course-label-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  .course-box.selected .course-label-name { color: #1D4ED8; }
+  .course-box .course-duration {
+    font-size: 0.6875rem;
+    color: #6B7280;
+  }
+
+  /* Action buttons */
+  .form-actions {
+    padding: 16px 18px;
+    border-top: 1px solid #E5E7EB;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-save {
+    flex: 1;
+    padding: 9px 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: #2563EB;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-save:hover { background: #1D4ED8; }
+  .btn-outline-action {
+    padding: 9px 14px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #374151;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+  }
+  .btn-outline-action:hover { background: #F3F4F6; border-color: #D1D5DB; }
+  .btn-outline-action.danger { color: #DC2626; }
+  .btn-outline-action.danger:hover { background: #FEF2F2; border-color: #FECACA; }
+
+  /* Summary table */
+  .summary-scroll { max-height: 320px; overflow-y: auto; }
+  .summary-table { width: 100%; border-collapse: collapse; }
+  .summary-table thead th {
+    padding: 10px 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6B7280;
+    background: #F9FAFB;
+    border-bottom: 1px solid #E5E7EB;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .summary-table tbody td {
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    color: #374151;
+    border-bottom: 1px solid #F3F4F6;
+    vertical-align: top;
+  }
+  .summary-table tbody tr:last-child td { border-bottom: none; }
+  .summary-table tbody tr:hover td { background: #F9FAFB; }
+  .summary-badge {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: #EFF6FF;
+    color: #2563EB;
+    margin: 2px 2px 2px 0;
+  }
+  .row-num {
+    font-size: 0.8125rem;
+    color: #9CA3AF;
+    font-weight: 500;
+  }
+  .college-cell-name {
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9CA3AF;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">College <span>–</span> Course Mapping</h1>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn-back">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Dashboard
+    </a>
+  </div>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-area">
+      {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }} py-2">{{ msg }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Two-column layout -->
+  <div class="row g-4 mb-4">
+
+    <!-- LEFT: College List -->
+    <div class="col-md-5">
+      <p class="section-label">Select College</p>
+      <div class="ui-card">
+        <div class="ui-card-header">
+          <span class="header-icon">🏛</span>
+          Colleges
+        </div>
+        <div class="college-search-wrap">
+          <input type="text" id="searchCollege" class="college-search" placeholder="Search college...">
+        </div>
+        <div class="college-list" id="collegeList">
+          <table style="width:100%;border-collapse:collapse;" id="collegeTable">
+            <tbody>
+              {% for col in colleges %}
+              <tr class="college-row" data-id="{{ col.id }}" data-name="{{ col.name }}">
+                <td style="padding:0;">
+                  <div style="padding:12px 18px;">
+                    <div class="college-name">{{ col.name }}</div>
+                    <div class="mini-badges" id="mini_badges_{{ col.id }}">
+                      {% for m in mappings if m.college_id == col.id %}
+                      <span class="mapping-badge">{{ m.course.name }}</span>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Course Checkboxes -->
+    <div class="col-md-7">
+      <p class="section-label">Assign Courses</p>
+      <div class="ui-card" style="min-height:200px;">
+        <div class="ui-card-header" id="courseCardHeader">
+          <span class="header-icon">📚</span>
+          <span id="courseCardTitle">Select a college first</span>
+        </div>
+
+        <!-- Empty state -->
+        <div id="courseArea" class="course-empty">
+          <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><path stroke="#9CA3AF" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Select a college from the list to assign courses
+        </div>
+
+        <!-- Mapping Form -->
+        <form method="POST" id="mappingForm" style="display:none;">
+          <input type="hidden" name="college_id" id="hidden_college_id">
+          <div class="course-grid" id="courseCheckboxes">
+            {% for c in courses %}
+            <label class="course-box" id="label_{{ c.id }}">
+              <input type="checkbox" name="course_ids" value="{{ c.id }}" id="chk_{{ c.id }}">
+              <div class="course-check">
+                <svg class="course-check-tick" viewBox="0 0 10 10" fill="none">
+                  <path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="course-label-name">{{ c.name }}</div>
+              <div class="course-duration">{{ c.duration }}</div>
+            </label>
+            {% endfor %}
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-save">Save Mapping</button>
+            <button type="button" class="btn-outline-action" onclick="selectAll()">Select All</button>
+            <button type="button" class="btn-outline-action danger" onclick="clearAll()">Clear All</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Summary Table -->
+  <p class="section-label">All Current Mappings</p>
+  <div class="ui-card">
+    <div class="ui-card-header">
+      <span class="header-icon">📊</span>
+      Mappings Overview
+    </div>
+    <div class="summary-scroll">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th style="width:48px;">#</th>
+            <th>College</th>
+            <th>Assigned Courses</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% set ns = namespace(prev_college_id=None, count=0) %}
+          {% for col in colleges %}
+            {% set col_mappings = mappings | selectattr('college_id', 'equalto', col.id) | list %}
+            {% if col_mappings %}
+            {% set ns.count = ns.count + 1 %}
+            <tr>
+              <td><span class="row-num">{{ ns.count }}</span></td>
+              <td><span class="college-cell-name">{{ col.name }}</span></td>
+              <td>
+                {% for m in col_mappings %}
+                <span class="summary-badge">{{ m.course.name }}</span>
+                {% endfor %}
+              </td>
+            </tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Current mappings data from server
+const currentMappings = {
+  {% for col in colleges %}
+  "{{ col.id }}": [{% for m in mappings if m.college_id == col.id %}{{ m.course_id }},{% endfor %}],
+  {% endfor %}
+};
+
+$(".college-row").click(function(){
+  $(".college-row").removeClass("active-row");
+  $(this).addClass("active-row");
+
+  const colId   = $(this).data("id");
+  const colName = $(this).data("name");
+
+  $("#hidden_college_id").val(colId);
+  $("#courseCardTitle").text("Courses for: " + colName);
+  $("#courseArea").hide();
+  $("#mappingForm").show();
+
+  // Uncheck all, then check existing
+  $("input[name='course_ids']").prop("checked", false);
+  $(".course-box").removeClass("selected");
+
+  const existing = currentMappings[colId] || [];
+  existing.forEach(function(cid){
+    $("#chk_" + cid).prop("checked", true);
+    $("#label_" + cid).addClass("selected");
+  });
+});
+
+// Toggle visual on checkbox click
+$(document).on("change", "input[name='course_ids']", function(){
+  if($(this).is(":checked")){
+    $(this).closest(".course-box").addClass("selected");
+  } else {
+    $(this).closest(".course-box").removeClass("selected");
+  }
+});
+
+function selectAll(){
+  $("input[name='course_ids']").prop("checked", true);
+  $(".course-box").addClass("selected");
+}
+function clearAll(){
+  $("input[name='course_ids']").prop("checked", false);
+  $(".course-box").removeClass("selected");
+}
+
+// College search filter
+$("#searchCollege").on("input", function(){
+  const q = $(this).val().toLowerCase();
+  $("#collegeTable tbody tr").each(function(){
+    $(this).toggle($(this).text().toLowerCase().includes(q));
+  });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
